@@ -2,7 +2,8 @@ import { useCallback, useMemo, useState } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import IncomeForm from './components/IncomeForm';
-import VerdictBanner from './components/VerdictBanner';
+import SavingsCard from './components/SavingsCard';
+import StatTiles from './components/StatTiles';
 import RegimeCard from './components/RegimeCard';
 import SlabTable from './components/SlabTable';
 import ComparisonChart from './components/ComparisonChart';
@@ -32,6 +33,8 @@ export default function App() {
   const comparison = useMemo(() => compareRegimes(inputs), [inputs]);
   const { oldRegime, newRegime, winner, difference } = comparison;
   const hasIncome = oldRegime.grossIncome > 0;
+  const best = winner === 'old' ? oldRegime : newRegime;
+  const higherTax = Math.max(oldRegime.totalTax, newRegime.totalTax);
 
   const handleChange = useCallback(
     (name, value) => setInputs((previous) => ({ ...previous, [name]: value })),
@@ -52,7 +55,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
       <Header />
 
-      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="lg:sticky lg:top-6 lg:self-start">
           <IncomeForm
             inputs={inputs}
@@ -68,14 +71,16 @@ export default function App() {
           <h2 id="results-heading" className="sr-only">
             Results
           </h2>
-          <VerdictBanner winner={winner} difference={difference} hasIncome={hasIncome} />
+          <SavingsCard winner={winner} difference={difference} higherTax={higherTax} hasIncome={hasIncome} />
+
+          {hasIncome && <StatTiles best={best} />}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <RegimeCard result={oldRegime} isWinner={hasIncome && winner === 'old'} />
             <RegimeCard result={newRegime} isWinner={hasIncome && winner === 'new'} />
           </div>
 
-          {hasIncome && <ComparisonChart oldRegime={oldRegime} newRegime={newRegime} winner={winner} />}
+          {hasIncome && <ComparisonChart oldRegime={oldRegime} newRegime={newRegime} />}
 
           <div className="space-y-4">
             <h2 className="text-lg font-semibold text-slate-900">Slab-by-slab breakdown</h2>

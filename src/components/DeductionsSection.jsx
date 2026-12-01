@@ -11,14 +11,14 @@ export default function DeductionsSection({ inputs, onChange, totalDeductions })
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-slate-50">
+    <section className="rounded-xl border border-violet-100 bg-violet-50/50">
       <h3>
         <button
           type="button"
           aria-expanded={open}
           aria-controls="deductions-panel"
           onClick={() => setOpen((isOpen) => !isOpen)}
-          className="flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
         >
           <span>
             <span className="block font-semibold text-slate-800">Deductions (old regime only)</span>
@@ -48,7 +48,7 @@ export default function DeductionsSection({ inputs, onChange, totalDeductions })
               type="checkbox"
               checked={inputs.metro}
               onChange={(event) => onChange('metro', event.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="h-4 w-4 rounded border-slate-300 accent-violet-600 focus:ring-violet-500"
             />
             I live in a metro city (Delhi, Mumbai, Kolkata, Chennai)
           </label>

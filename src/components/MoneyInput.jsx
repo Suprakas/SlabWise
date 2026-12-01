@@ -36,7 +36,7 @@ export default function MoneyInput({ label, name, value, onChange, hint, limit }
           value={value === 0 ? '' : value}
           onChange={handleChange}
           aria-describedby={hintId}
-          className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-7 pr-3 text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+          className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-7 pr-3 text-slate-900 shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
         />
       </div>
       <p id={hintId} className="mt-1 text-xs text-slate-500">
