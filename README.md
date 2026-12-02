@@ -2,7 +2,7 @@
 
 **Know your tax, slab by slab.** Compare India's old and new income tax regimes for **FY 2026-27** and see which one saves you more, with a slab-by-slab breakdown.
 
-**Live demo:** _add your Netlify/Vercel link here_
+**Live demo:** https://slabwise.netlify.app
 
 ![SlabWise screenshot](docs/screenshot.png)
 
